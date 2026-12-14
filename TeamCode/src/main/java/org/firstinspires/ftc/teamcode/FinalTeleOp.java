@@ -20,8 +20,8 @@ public class FinalTeleOp extends OpMode {
     private DcMotor backRight;
 
     // intake and transfer
-    private DcMotor intake;
-    private DcMotor transfer;
+    private DcMotor intakeTransfer;
+   // (unused for now) private DcMotor transfer;
 
     // dual flywheel
     private DcMotorEx flywheel1;
@@ -77,8 +77,8 @@ public class FinalTeleOp extends OpMode {
 
     // intake and transfer configuration
 
-    private static final double INTAKE_POWER = 1.0;
-    private static final double TRANSFER_POWER = 1.0;
+    private static final double INTAKETRANSFER_POWER = 1.0;
+    // (UNUSED FOR NOW) private static final double TRANSFER_POWER = 1.0;
 
 
     // shooter control variables
@@ -145,12 +145,12 @@ public class FinalTeleOp extends OpMode {
 
         // intake and transfer
 
-        intake = hardwareMap.get(
-                DcMotor.class, "intake");
+        intakeTransfer = hardwareMap.get(
+                DcMotor.class, "intakeTransfer");
 
-        transfer = hardwareMap.get(
-                DcMotor.class, "transfer");
-
+        // transfer = hardwareMap.get(
+         //       DcMotor.class, "transfer");
+      //  (UNUSED FOR NOW)
 
         // flywheel motors
 
@@ -180,11 +180,11 @@ public class FinalTeleOp extends OpMode {
 
         // intake and transfer
 
-        intake.setDirection(
+        intakeTransfer.setDirection(
                 DcMotorSimple.Direction.FORWARD);
 
-        transfer.setDirection(
-                DcMotorSimple.Direction.FORWARD);
+       // transfer.setDirection(
+        //        DcMotorSimple.Direction.FORWARD);
 
 
         // flywheel one forward
@@ -217,11 +217,11 @@ public class FinalTeleOp extends OpMode {
 
         // intake and transfer
 
-        intake.setZeroPowerBehavior(
+        intakeTransfer.setZeroPowerBehavior(
                 DcMotor.ZeroPowerBehavior.BRAKE);
 
-        transfer.setZeroPowerBehavior(
-                DcMotor.ZeroPowerBehavior.BRAKE);
+      //  transfer.setZeroPowerBehavior(
+        //        DcMotor.ZeroPowerBehavior.BRAKE);
 
 
         // flywheels
@@ -252,11 +252,11 @@ public class FinalTeleOp extends OpMode {
 
         // intake and transfer
 
-        intake.setMode(
+        intakeTransfer.setMode(
                 DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
-        transfer.setMode(
-                DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+     //   transfer.setMode(
+       //         DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
 
         // flywheels
@@ -294,8 +294,8 @@ public class FinalTeleOp extends OpMode {
         flywheel1.setPower(0);
         flywheel2.setPower(0);
 
-        intake.setPower(0);
-        transfer.setPower(0);
+        intakeTransfer.setPower(0);
+       //(UNUSED FOR NOW) transfer.setPower(0);
 
 
         Settle_Timer.reset();
@@ -539,11 +539,11 @@ public class FinalTeleOp extends OpMode {
 
         // run both motors together
 
-        intake.setPower(
-                Intake_Active ? INTAKE_POWER : 0.0);
+        intakeTransfer.setPower(
+                Intake_Active ? INTAKETRANSFER_POWER : 0.0);
 
-        transfer.setPower(
-                Intake_Active ? TRANSFER_POWER : 0.0);
+       // transfer.setPower(
+       //         Intake_Active ? TRANSFER_POWER : 0.0);
 
 
         // telemetry
@@ -684,11 +684,12 @@ public class FinalTeleOp extends OpMode {
 
         telemetry.addData(
                 "Intake",
-                intake.getPower() > 0 ? "RUNNING" : "STOPPED");
+                intakeTransfer.getPower() > 0 ? "RUNNING" : "STOPPED");
 
-        telemetry.addData(
-                "Transfer",
-                transfer.getPower() > 0 ? "RUNNING" : "STOPPED");
+     //   telemetry.addData(
+        //        "Transfer",
+           //     transfer.getPower() > 0 ? "RUNNING" : "STOPPED");
+        //(UNUSED FOR NOW)
 
 
         telemetry.addData(
@@ -738,9 +739,10 @@ public class FinalTeleOp extends OpMode {
 
         // intake and transfer
 
-        if (intake != null) intake.setPower(0);
+        if (intakeTransfer != null) intakeTransfer.setPower(0);
 
-        if (transfer != null) transfer.setPower(0);
+       // if (transfer != null) transfer.setPower(0);
+     //   (UNUSED FOR NOW)
 
 
         // flywheels
